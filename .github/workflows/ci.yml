@@ -1,0 +1,15 @@
+name: CI Pipeline
+on: [push]
+jobs:
+  build-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        [cite_start]uses: actions/checkout@v3 [cite: 20]
+      - name: Build Project
+        [cite_start]run: echo "Building project for Aryan..." [cite: 21]
+      - name: ChatOps Notification
+        [cite_start]uses: rtCamp/action-slack-notify@v2 [cite: 25, 29]
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          [cite_start]SLACK_MESSAGE: "Build Successful for Aryan's devops-webapp!" [cite: 31]
